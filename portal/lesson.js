@@ -1,10 +1,12 @@
 const wide=matchMedia('(min-width: 1024px)')
-wide.onchange=()=>{if(route==='ml'&&current===entries[0])render()}
+wide.onchange=()=>{if(route==='ml')render()}
 
 function refineLesson(){
  document.body.classList.add('lesson')
+ const number=entries.indexOf(current)+1
+ const references=number===entries.length
  $('.time').remove()
- $('.crumb').insertAdjacentHTML('beforeend','　›　基础课程')
+ $('.crumb').insertAdjacentHTML('beforeend',references?'　›　延伸阅读':'　›　基础课程')
  const links=all('aside a')
  $('aside b').textContent='基础概念'
  links[3].insertAdjacentHTML('beforebegin','<hr><b>算法与应用</b>')
@@ -18,11 +20,67 @@ function refineLesson(){
   b.setAttribute('aria-label',b.title)
  }
  all('.rail button').forEach((b,i)=>b.title=['页面信息','本页大纲','参与讨论'][i])
+ all('footer a').forEach(a=>{
+  const target=entries.find(e=>e.url===a.hash)
+  const prev=entries.indexOf(target)<number-1
+  a.innerHTML=prev?'上一篇<br><strong>←　'+target.title+'</strong>':'下一篇<br><strong>'+target.title+'　→</strong>'
+ })
+ all('.body table').forEach(table=>{
+  const wrap=document.createElement('div')
+  wrap.className='table-wrap'
+  table.before(wrap)
+  wrap.append(table)
+ })
+ if(references){
+  const list=$('.body ul')
+  list.className='sources'
+  const items=Array.from(list.children)
+  const split=document.createElement('ul')
+  split.className='sources'
+  split.append(...items.slice(3))
+  list.before(Object.assign(document.createElement('h3'),{textContent:'基础概念与工程实践'}))
+  list.after(Object.assign(document.createElement('h3'),{textContent:'算法、评估与检索'}),split)
+  items.forEach(li=>{
+   const prefix=li.firstChild
+   const ids=prefix.textContent.trim().split('、')
+   const group=document.createElement('span')
+   ids.forEach(id=>{
+    const entry=entries[Number(id)-1]
+    group.append(Object.assign(document.createElement('a'),{href:entry.url,title:entry.title,textContent:id}))
+   })
+   prefix.replaceWith(group)
+  })
+ }
  const img=$('.body img')
- img.parentElement.outerHTML='<figure><button class="diagram" aria-label="放大插图">'+img.outerHTML+'</button><figcaption><b>图 1.</b> 同一段录音，分别用师傅的判断、检查结果和后续记录作为学习目标。</figcaption></figure>'
- $('.diagram img').removeAttribute('tabindex')
- $('.diagram').onclick=()=>{
-  popup('<div class="zoom"><button aria-label="缩小">−</button><span>100%</span><button aria-label="放大">＋</button></div><div class="viewport"><img src="images/01.png" alt="同一输入，三种不同目标"></div>')
+ if(img)setupDiagram(img,number)
+ const headings=all('.body h3')
+ headings.forEach((h,i)=>{
+  h.id='topic-'+(i+1)
+  h.insertAdjacentHTML('beforeend','<a href="'+current.url+'/'+h.id+'" aria-label="本节链接" title="本节链接"><svg viewBox="0 0 24 24"><path d="M10 7H7a5 5 0 0 0 0 10h3m4 0h3a5 5 0 0 0 0-10h-3M8 12h8"/></svg></a>')
+ })
+ const last=headings.at(-1)
+ const answer=$('.body details')
+ if(answer&&last?.textContent.startsWith('纸上实验')){
+  const lab=document.createElement('div')
+  lab.className='lab'
+  last.before(lab)
+  while(lab.nextElementSibling&&lab.lastElementChild!==answer)lab.append(lab.nextElementSibling)
+ }
+}
+function setupDiagram(img,number){
+ const caption=number===1?'同一段录音，分别用师傅的判断、检查结果和后续记录作为学习目标。':img.alt+'。'
+ const figure=document.createElement('figure')
+ const parent=img.parentElement
+ parent.before(figure)
+ figure.innerHTML='<button class="diagram" aria-label="放大插图"></button><figcaption><b>图 '+number+'.</b> '+caption+'</figcaption>'
+ const button=figure.querySelector('button')
+ img.removeAttribute('tabindex')
+ img.onclick=img.onkeydown=null
+ button.append(img)
+ if(!parent.textContent.trim()&&!parent.children.length)parent.remove()
+ button.onclick=()=>{
+  popup('<div class="zoom"><button aria-label="缩小">−</button><span>100%</span><button aria-label="放大">＋</button></div><div class="viewport"></div>')
+  $('.viewport').append(img.cloneNode())
   let scale=1
   all('.zoom button').forEach((b,i)=>b.onclick=()=>{
    scale=Math.max(1,Math.min(3,scale+(i ? 0.5 : -0.5)))
@@ -30,20 +88,9 @@ function refineLesson(){
    $('.zoom span').textContent=scale*100+'%'
   })
  }
- const headings=all('.body h3')
- headings.forEach((h,i)=>{
-  h.id='topic-'+(i+1)
-  h.insertAdjacentHTML('beforeend','<a href="#ml/1/'+h.id+'" aria-label="本节链接" title="本节链接"><svg viewBox="0 0 24 24"><path d="M10 7H7a5 5 0 0 0 0 10h3m4 0h3a5 5 0 0 0 0-10h-3M8 12h8"/></svg></a>')
- })
- const lab=document.createElement('div')
- lab.className='lab'
- const last=headings.at(-1)
- last.before(lab)
- lab.append(last,last.nextElementSibling,$('details'))
- $('footer a').innerHTML='下一篇<br><strong>世界的数字化　→</strong>'
 }
 function jumpToTopic(){
- const match=location.hash.match(/^#ml\/1\/topic-(\d+)$/)
+ const match=location.hash.match(/^#ml\/\d+\/topic-(\d+)$/)
  if(!match)return
  const target=all('.body h3')[Number(match[1])-1]
  const img=$('.body img')

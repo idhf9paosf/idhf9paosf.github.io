@@ -65,7 +65,7 @@ function reader(i){
  save.onclick=()=>{if(save.classList.toggle('marked'))localStorage[current.url]='1';else localStorage.removeItem(current.url);toast(localStorage[current.url]?'已加入本机收藏':'已取消收藏')}
  $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);toast('链接已复制')}catch{popup('<input readonly value="'+location.origin+location.pathname+current.url+'">')}}
  all('.rail button').forEach((b,n)=>b.onclick=()=>{$('aside').classList.remove('open');panel(mode===n?-1:n)})
- if(index===0&&wide.matches) refineLesson()
+ if(wide.matches) refineLesson()
  panel(mode)
  jumpToTopic()
 }

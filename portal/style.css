@@ -269,3 +269,15 @@ dialog{padding:14px}
  .lesson #theme{margin-right:0}
  .lesson:not(.compact) .fold{left:194px}
 }
+.lesson .table-wrap{overflow-x:auto;margin:24px 0 32px}
+.lesson table{display:table;width:100%;font-size:14px;line-height:22px}
+.lesson :is(td,th){white-space:normal;padding:12px 16px;vertical-align:top;overflow-wrap:normal}
+.lesson th:not([align]){text-align:left}
+.lesson td[align=right]{font-variant-numeric:tabular-nums}
+.lesson .sources{padding:0;list-style:none}
+.sources li{position:relative;padding:16px 0 16px 124px;border-top:1px solid var(--line)}
+.sources span{position:absolute;left:0;display:flex;gap:6px}
+.sources span a{background:var(--soft);padding:0 7px;border-radius:4px;font-size:13px}
+.sources a:hover{text-decoration:underline}
+.lesson footer a{max-width:49%}
+.lesson .body code{font-size:.92em;background:var(--gray);padding:2px 4px}
