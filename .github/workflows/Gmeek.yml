@@ -1,6 +1,9 @@
 name: build Gmeek
 
 on:
+  push:
+    branches: [main]
+    paths: ["portal/**", ".github/workflows/Gmeek.yml"]
   workflow_dispatch:
   issues:
     types: [opened, edited]
@@ -64,6 +67,15 @@ jobs:
           git push || echo "nothing to push"
           sleep 3
           
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Overlay knowledge portal on generated blog
+        run: |
+          cd portal
+          npm ci --ignore-scripts
+          node build.mjs
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
