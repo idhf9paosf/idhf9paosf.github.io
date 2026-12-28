@@ -29,6 +29,7 @@ function home(){
  return '<div class="wrap"><div class="hero"><div><h1>你好，我是 idhf9paosf</h1><p>在这里分享技术实践、学习笔记和开源项目。</p><a class="btn primary" href="#ml">进入知识库 →</a><a class="btn" href="#projects">查看项目</a></div><img src="art.svg" alt=""></div><h2>知识分类</h2><div class="cards">'+categories.map(([k,t,d,u])=>'<a '+(u?'href="'+u+'"':'')+'><b>'+icon(k)+t+'</b><div>'+d+(u?'':'（筹备中）')+'</div></a>').join('')+'</div><h2><a class="more" href="#blog">查看全部 →</a>最新文章</h2>'+rows(entries.slice(0,3))+'</div>'
 }
 function render(){
+ document.body.classList.remove("lesson","compact")
  dialog.close()
  const [key,num]=location.hash.slice(1).split('/')
  route=Object.hasOwn(nav,key)?key:''
@@ -64,7 +65,9 @@ function reader(i){
  save.onclick=()=>{if(save.classList.toggle('marked'))localStorage[current.url]='1';else localStorage.removeItem(current.url);toast(localStorage[current.url]?'已加入本机收藏':'已取消收藏')}
  $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);toast('链接已复制')}catch{popup('<input readonly value="'+location.origin+location.pathname+current.url+'">')}}
  all('.rail button').forEach((b,n)=>b.onclick=()=>{$('aside').classList.remove('open');panel(mode===n?-1:n)})
+ if(index===0&&wide.matches) refineLesson()
  panel(mode)
+ jumpToTopic()
 }
 function panel(n){
  mode=n
@@ -80,6 +83,7 @@ function panel(n){
  if(!hs.length)s.append('本页没有小标题')
  hs.forEach(h=>{let a=document.createElement('button');a.textContent=h.textContent;a.onclick=()=>{if(innerWidth<1280)panel(-1);h.scrollIntoView()};s.append(a)})
  }
+ if(document.body.classList.contains("lesson")) refinePanel(n,s)
  if(n===2)s.insertAdjacentHTML('beforeend','<p>通过 GitHub Issues 讨论本章。</p><a href="'+repo+'/issues?q='+encodeURIComponent(current.title)+'">查看讨论 ↗</a><a href="'+repo+'/issues/new?title='+encodeURIComponent('【'+current.title+'】')+'">发起讨论 ↗</a>')
 }
 function toast(t){$('output').textContent=t;setTimeout(()=>$('output').textContent='',1800)}

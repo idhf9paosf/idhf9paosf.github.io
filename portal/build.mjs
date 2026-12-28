@@ -6,5 +6,5 @@ const chapters=[...readdirSync('章节').filter(f=>f.endsWith('.md')).sort().map
  const body=lines.join('\n').replaceAll('../images/','images/')
  return {title,html:marked.parse(body),time:Math.ceil(body.length/350)}
 })
-for(const file of ['index.html','style.css','app.js','art.svg','images'])cpSync(file,'../docs/'+file,{recursive:true})
+for(const file of ['index.html','style.css','app.js','lesson.js','art.svg','images'])cpSync(file,'../docs/'+file,{recursive:true})
 write('../docs/data.js','const chapters='+JSON.stringify(chapters))

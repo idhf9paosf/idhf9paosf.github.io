@@ -136,3 +136,71 @@ footer{font-size:14px;padding-bottom:50px}
 td,th{padding:6px 10px}
 dialog{padding:14px}
 }
+
+/* Desktop pilot for the first chapter */
+.lesson{--blue:#1967d2;--top:48px}
+.lesson.dark{--blue:#8ab4f8}
+.lesson header{height:var(--top);position:sticky;top:0;z-index:6;background:var(--bg);padding:0 24px;font-size:14px}
+.lesson .brand{font-size:22px;color:var(--mut)}
+.lesson #search{padding:5px 10px}
+.lesson .avatar{width:32px;height:32px}
+.lesson .sub{height:104px;padding:18px 24px 0}
+.lesson .sub strong{font:400 20px/32px Arial,sans-serif}
+.lesson .sub div{height:54px;font-size:14px}
+.lesson :is(aside,.rail,section){top:var(--top);height:calc(100dvh - var(--top))}
+.lesson aside{width:269px;font:14px/20px Arial,sans-serif;min-width:244px;padding-bottom:64px}
+.lesson aside input{font-size:14px;padding-left:34px;background:var(--gray) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath stroke='%235f6368' stroke-width='1.5' d='M2 5h12M5 8h6M7 11h2'/%3E%3C/svg%3E") 10px center no-repeat}
+.lesson aside b,.lesson aside a{font-size:13px;padding:3px 0 3px 24px}
+.lesson aside b{color:var(--mut);display:block}
+.lesson aside a{line-height:20px;margin-right:8px}
+.lesson aside svg{height:14px;width:14px;margin-right:8px}
+.lesson aside hr{margin:14px 0 10px}
+.lesson aside input+hr{margin-top:24px}
+.fold{position:fixed;bottom:16px;left:218px;border-radius:50%;width:40px;height:40px;line-height:22px;font-size:24px;color:var(--mut);background:var(--gray);box-shadow:0 2px 6px #0004;z-index:2}
+.compact aside{width:0;min-width:0;border:0}
+.compact aside>:not(.fold){display:none}
+.compact .fold{left:6px}
+.lesson .paper{padding:24px;min-height:100vh}
+.lesson article{--pad:40px;padding:32px var(--pad) 48px;max-width:1072px;box-shadow:0 1px 4px #0004;border-radius:2px}
+.lesson .crumb{font-size:14px;line-height:20px;color:var(--mut)}
+.lesson .crumb a{font-size:inherit}
+.lesson .title{margin:20px 0 28px;gap:8px}
+.lesson .title h1{font-size:32px;font-weight:400;line-height:40px;letter-spacing:normal;margin:0 8px 0 0}
+.lesson .title button{border-radius:4px;line-height:22px;color:var(--mut)}
+.lesson .title button.marked{color:var(--blue)}
+.lesson .body{font-size:16px;line-height:24px}
+.lesson .body p{margin:16px 0}
+.lesson .body p:has(>strong:only-child){background:none;color:inherit;padding:0;margin-inline:0}
+.lesson h3{font-size:24px;font-weight:400;line-height:32px;margin:48px 0 24px;scroll-margin-top:80px}
+.lesson h3 a{opacity:0;padding:4px 8px}
+.lesson h3:hover a,.lesson h3 a:focus{opacity:1}
+.lesson figure{margin:28px auto 32px;max-width:720px}
+.diagram{width:100%;padding:0;display:block;cursor:zoom-in}
+.diagram img{aspect-ratio:15/7;width:100%}
+.lesson figcaption{font-size:14px;line-height:20px;margin:12px 0;color:var(--mut)}
+.lesson .lab{background:var(--gray);margin:40px 0 24px;padding:24px;border-radius:4px;border:1px solid var(--line)}
+.lesson .lab h3{font-size:20px;line-height:28px;margin:0 0 16px}
+.lesson details{margin:20px 0 0;border-top:1px solid var(--line);padding:16px 0 0;background:none;color:inherit}
+.lesson summary{color:var(--blue)}
+.lesson details[open] p{background:var(--mint);color:var(--green);padding:16px;margin-bottom:0}
+.lesson footer{border:0;margin-top:40px;font-size:14px}
+.lesson footer strong{font-size:18px;font-weight:500}
+.lesson .rail{width:56px;flex:none}
+.lesson .rail button{font-size:13px;padding:10px 0;border-radius:0;color:var(--mut)}
+.lesson .rail svg{box-sizing:content-box;padding:9px;border-radius:50%;margin-bottom:0}
+.lesson .rail .selected{color:var(--blue);background:none;box-shadow:inset -4px 0 var(--blue)}
+.lesson .rail .selected svg{background:var(--soft)}
+.lesson section{width:clamp(260px,20vw,332px);padding:0;font-size:14px}
+.lesson section b{padding:18px 16px;font-size:16px;font-weight:500}
+.lesson section>button{padding:10px 18px;width:100%;border-radius:0}
+.lesson section .here{box-shadow:inset 3px 0 var(--blue);color:var(--blue);background:var(--soft)}
+.lesson section>p,.lesson section>a{margin-inline:16px}
+.lesson .info{color:var(--mut);margin:12vh 16px 0}
+.lesson .info strong{font-size:18px;font-weight:400;color:var(--fg)}
+.lesson .info p{margin:6px 0}
+.lesson .info svg{width:16px;height:16px}
+.lesson dialog:has(.zoom){width:min(94vw,1450px)}
+.zoom{text-align:center;margin-bottom:12px}
+.viewport{max-height:74vh;overflow:auto}
+.viewport img{width:100%;max-width:none;cursor:default}
+@media(min-width:1024px) and (max-width:1279px){.lesson section{right:56px}}
