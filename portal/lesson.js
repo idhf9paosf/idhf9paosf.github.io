@@ -54,7 +54,18 @@ function jumpToTopic(){
 function refinePanel(n,s){
  if(n===0){
   $('section b').firstChild.textContent='页面信息'
-  $('.info').innerHTML='<img src="art.svg" alt=""><strong>机器学习的本质</strong><p>第 1 章，共 6 章</p><p>'+icon('clock')+' 预计阅读时间：'+current.time+' 分钟</p><p>更新于 2026 年 12 月 28 日</p>'
+  $('.info').innerHTML='<div class="contents"><h4>本页内容</h4></div><p>'+icon('clock')+' 预计阅读时间：'+current.time+' 分钟</p><p>最后更新：2026-12-28</p>'
+  ;[$('h1'),...all('.body h3')].forEach((h,i)=>{
+   const a=document.createElement('button')
+   a.textContent=h.textContent
+   a.onclick=()=>{
+    if(innerWidth<1280)panel(-1)
+    if(i)h.scrollIntoView()
+    else window.scrollTo(0,0)
+   }
+   $('.contents').append(a)
+  })
+  highlightTopic()
  }
  if(n===1){
   $('section b').firstChild.textContent='本页大纲'
@@ -62,9 +73,10 @@ function refinePanel(n,s){
  }
 }
 function highlightTopic(){
- if(!document.body.classList.contains('lesson')||mode!==1)return
+ if(!document.body.classList.contains('lesson')||mode>1||mode<0)return
  const hs=all('.body h3')
  const active=scrollY+innerHeight>=document.documentElement.scrollHeight-2?hs.length-1:hs.findLastIndex(h=>h.getBoundingClientRect().top<=110)
+ all('.contents button').forEach((b,i)=>b.classList.toggle('here',i===active+1))
  all('section>button').forEach((b,i)=>b.classList.toggle('here',i===active))
 }
 addEventListener('scroll',highlightTopic,{passive:true})

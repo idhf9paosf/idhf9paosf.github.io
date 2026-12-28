@@ -204,3 +204,38 @@ dialog{padding:14px}
 .viewport{max-height:74vh;overflow:auto}
 .viewport img{width:100%;max-width:none;cursor:default}
 @media(min-width:1024px) and (max-width:1279px){.lesson section{right:56px}}
+
+/* Chapter one: the tools span both the course bar and reading area. */
+.lesson:not(.dark){
+ --bg:#f8f8f6;--desk:#e3e5e7;--fg:#292b2d;--mut:#62666a;
+ --line:#d5d7d8;--blue:#3569ad;--soft:#e6edf6;--gray:#eef0f1
+}
+.lesson:not(.dark) :is(header,.sub,aside,section,.rail){background:#f7f8f8}
+.lesson main{
+ --left:280px;--right:264px;
+ display:grid;grid-template-columns:var(--left) minmax(0,1fr) 56px var(--right);
+ grid-template-rows:104px auto;align-items:start;background:var(--desk)
+}
+.lesson main:has(section[hidden]){--right:0px}
+.lesson.compact main{--left:0px}
+.lesson .layout{display:contents}
+.lesson .sub{grid-area:1/1/2/3;background:var(--bg);box-shadow:0 2px 5px #0002}
+.lesson aside{grid-area:2/1;width:var(--left)}
+.lesson.compact aside{min-width:0}
+.lesson .paper{grid-area:2/2;padding:24px 32px}
+.lesson article{box-shadow:0 1px 4px #0003}
+.lesson .rail{grid-area:1/3/3/4;z-index:2;box-shadow:-1px 0 3px #0002}
+.lesson section{grid-area:1/4/3/5;width:264px;z-index:3}
+.lesson .info{text-align:left;margin:16px;font-size:13px}
+.contents{border:1px solid var(--line);border-radius:8px;padding-bottom:12px;margin-bottom:24px}
+.contents h4{margin:0 0 12px;border-bottom:1px solid var(--line);padding:13px 16px;font-size:14px}
+.contents button{display:block;text-align:left;font-size:13px;padding:3px 16px;color:var(--fg);width:100%}
+.lesson section .here{box-shadow:none;background:none;color:var(--blue);font-weight:500}
+@media(min-width:1776px){
+ .lesson:not(.compact) main:has(section:not([hidden])) .paper{padding-left:72px}
+}
+@media(max-width:1279px){
+ .lesson main{--left:244px;--right:0px}
+ .lesson .paper{padding:24px}
+ .lesson section{position:fixed;right:56px;grid-area:auto}
+}
