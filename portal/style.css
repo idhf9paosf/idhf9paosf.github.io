@@ -207,12 +207,12 @@ dialog{padding:14px}
 
 /* Chapter one: the tools span both the course bar and reading area. */
 .lesson:not(.dark){
- --bg:#f8f8f6;--desk:#e3e5e7;--fg:#292b2d;--mut:#62666a;
- --line:#d5d7d8;--blue:#3569ad;--soft:#e6edf6;--gray:#eef0f1
+ --bg:#f8f8f6;--desk:#e8eaed;--fg:#202124;--mut:#5f6368;
+ --line:#dadce0;--blue:#1967d2;--soft:#e8f0fe;--gray:#f1f3f4
 }
-.lesson:not(.dark) :is(header,.sub,aside,section,.rail){background:#f7f8f8}
+.lesson:not(.dark) :is(header,.sub,aside,section,.rail){background:#fff}
 .lesson main{
- --left:280px;--right:264px;
+ --left:269px;--right:clamp(264px,18.1vw,332px);
  display:grid;grid-template-columns:var(--left) minmax(0,1fr) 56px var(--right);
  grid-template-rows:104px auto;align-items:start;background:var(--desk)
 }
@@ -222,20 +222,50 @@ dialog{padding:14px}
 .lesson .sub{grid-area:1/1/2/3;background:var(--bg);box-shadow:0 2px 5px #0002}
 .lesson aside{grid-area:2/1;width:var(--left)}
 .lesson.compact aside{min-width:0}
-.lesson .paper{grid-area:2/2;padding:24px 32px}
+.lesson .paper{grid-area:2/2;padding:24px}
 .lesson article{box-shadow:0 1px 4px #0003}
 .lesson .rail{grid-area:1/3/3/4;z-index:2;box-shadow:-1px 0 3px #0002}
-.lesson section{grid-area:1/4/3/5;width:264px;z-index:3}
+.lesson section{grid-area:1/4/3/5;width:var(--right);z-index:3}
 .lesson .info{text-align:left;margin:16px;font-size:13px}
 .contents{border:1px solid var(--line);border-radius:8px;padding-bottom:12px;margin-bottom:24px}
 .contents h4{margin:0 0 12px;border-bottom:1px solid var(--line);padding:13px 16px;font-size:14px}
 .contents button{display:block;text-align:left;font-size:13px;padding:3px 16px;color:var(--fg);width:100%}
 .lesson section .here{box-shadow:none;background:none;color:var(--blue);font-weight:500}
-@media(min-width:1776px){
- .lesson:not(.compact) main:has(section:not([hidden])) .paper{padding-left:72px}
-}
 @media(max-width:1279px){
  .lesson main{--left:244px;--right:0px}
  .lesson .paper{padding:24px}
- .lesson section{position:fixed;right:56px;grid-area:auto}
+ .lesson section{position:fixed;right:56px;grid-area:auto;width:264px}
+}
+
+/* Keep course navigation and tools aligned at wide desktop sizes. */
+.lesson header{gap:16px;border-bottom-color:var(--line)}
+.lesson .brand{margin-right:clamp(12px,3vw,50px);letter-spacing:-.35px}
+.lesson nav{gap:36px}
+.lesson nav a,.lesson .sub button{color:var(--mut);font-weight:500}
+.lesson .active{color:var(--fg);font-weight:600}
+.lesson .active:after{left:4px;right:4px;height:3px}
+.lesson .sub div{gap:36px}
+.lesson .sub{padding-top:20px}
+.lesson .sub div{height:52px}
+.lesson #search{width:200px;height:36px;padding:6px 8px;color:var(--mut);border-radius:4px}
+.lesson #theme{color:var(--mut);margin-right:16px}
+.lesson .avatar{flex:none}
+.lesson aside input{margin-inline:24px;width:calc(100% - 48px);font-size:13px;border-radius:4px}
+.lesson aside input::placeholder{opacity:1;color:var(--mut)}
+.lesson aside b{font-weight:700;padding-block:2px}
+.lesson aside a{padding-block:2px}
+.lesson aside a.selected{font-weight:600}
+.lesson aside a svg{stroke-width:2.4;stroke-linecap:butt;margin-right:7px}
+.lesson aside hr{margin:12px 0}
+.lesson aside{box-shadow:1px 0 3px #0002}
+.lesson .rail button{padding:8px 0}
+.lesson .rail .selected{position:relative;box-shadow:none}
+.lesson .rail .selected:after{content:'';position:absolute;right:0;top:8px;width:4px;height:40px;background:var(--blue);border-radius:4px 0 0 4px}
+@media(min-width:1280px){
+ .lesson:not(.compact) main:has(section:not([hidden])) article{margin-left:max(0px,calc((100% - 1132px)/2))}
+}
+@media(max-width:1279px){
+ .lesson nav{gap:22px}
+ .lesson #theme{margin-right:0}
+ .lesson:not(.compact) .fold{left:194px}
 }
