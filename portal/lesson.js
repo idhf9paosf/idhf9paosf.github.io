@@ -4,13 +4,16 @@ wide.onchange=()=>{if(route==='ml')render()}
 function refineLesson(){
  document.body.classList.add('lesson')
  const number=entries.indexOf(current)+1
- const references=number===entries.length
+ const references=current.ref
  $('.time').remove()
  $('.crumb').insertAdjacentHTML('beforeend',references?'　›　延伸阅读':'　›　基础课程')
  const links=all('aside a')
- $('aside b').textContent='基础概念'
- links[3].insertAdjacentHTML('beforebegin','<hr><b>算法与应用</b>')
- links[6].insertAdjacentHTML('beforebegin','<hr><b>延伸阅读</b>')
+ if(current.course==='机器学习'&&entries.length===7&&entries[6].ref){
+  $('aside b').textContent='基础概念'
+  links[3].insertAdjacentHTML('beforebegin','<hr><b>算法与应用</b>')
+ }
+ const refIndex=entries.findIndex(e=>e.ref)
+ if(refIndex>0)links[refIndex].insertAdjacentHTML('beforebegin','<hr><b>延伸阅读</b>')
  $('aside').insertAdjacentHTML('beforeend','<button class="fold" aria-label="收起目录" title="收起目录">‹</button>')
  $('.fold').onclick=e=>{
   const folded=document.body.classList.toggle('compact')
@@ -31,7 +34,7 @@ function refineLesson(){
   table.before(wrap)
   wrap.append(table)
  })
- if(references){
+ if(references&&current.course==='机器学习'&&all('.body ul li').length===6&&all('.body ul li').every(li=>/^0[1-6](、0[1-6])*　/.test(li.textContent))&&entries.length===7){
   const list=$('.body ul')
   list.className='sources'
   const items=Array.from(list.children)
@@ -51,8 +54,8 @@ function refineLesson(){
    prefix.replaceWith(group)
   })
  }
- const img=$('.body img')
- if(img)setupDiagram(img,number)
+ const images=all('.body img')
+ images.forEach((img,i)=>setupDiagram(img,images.length===1?number:number+'-'+(i+1)))
  const headings=all('.body h3')
  headings.forEach((h,i)=>{
   h.id='topic-'+(i+1)
@@ -68,16 +71,19 @@ function refineLesson(){
  }
 }
 function setupDiagram(img,number){
- const caption=number===1?'同一段录音，分别用师傅的判断、检查结果和后续记录作为学习目标。':img.alt+'。'
+ const caption=current.course==='机器学习'&&number===1&&img.alt==='同一输入，三种不同目标'?'同一段录音，分别用师傅的判断、检查结果和后续记录作为学习目标。':img.alt?img.alt+'。':''
  const figure=document.createElement('figure')
  const parent=img.parentElement
- parent.before(figure)
- figure.innerHTML='<button class="diagram" aria-label="放大插图"></button><figcaption><b>图 '+number+'.</b> '+caption+'</figcaption>'
+ const block=parent.matches('p')&&parent.children.length===1&&!parent.textContent.trim()
+ if(block)parent.before(figure)
+ else img.before(figure)
+ figure.innerHTML='<button class="diagram" aria-label="放大插图"></button><figcaption><b>图 '+number+'.</b> </figcaption>'
+ figure.querySelector('figcaption').append(caption)
  const button=figure.querySelector('button')
  img.removeAttribute('tabindex')
  img.onclick=img.onkeydown=null
  button.append(img)
- if(!parent.textContent.trim()&&!parent.children.length)parent.remove()
+ if(block)parent.remove()
  button.onclick=()=>{
   popup('<div class="zoom"><button aria-label="缩小">−</button><span>100%</span><button aria-label="放大">＋</button></div><div class="viewport"></div>')
   $('.viewport').append(img.cloneNode())
@@ -90,7 +96,7 @@ function setupDiagram(img,number){
  }
 }
 function jumpToTopic(){
- const match=location.hash.match(/^#ml\/\d+\/topic-(\d+)$/)
+ const match=location.hash.match(/^#ml\/[^/]+\/topic-(\d+)$/)
  if(!match)return
  const target=all('.body h3')[Number(match[1])-1]
  const img=$('.body img')
@@ -101,7 +107,7 @@ function jumpToTopic(){
 function refinePanel(n,s){
  if(n===0){
   $('section b').firstChild.textContent='页面信息'
-  $('.info').innerHTML='<div class="contents"><h4>本页内容</h4></div><p>'+icon('clock')+' 预计阅读时间：'+current.time+' 分钟</p><p>最后更新：2026-12-28</p>'
+  $('.info').innerHTML='<div class="contents"><h4>本页内容</h4></div><p>'+icon('clock')+' 预计阅读时间：'+current.time+' 分钟</p><p>最后更新：'+current.date+'</p>'
   ;[$('h1'),...all('.body h3')].forEach((h,i)=>{
    const a=document.createElement('button')
    a.textContent=h.textContent

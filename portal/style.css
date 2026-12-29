@@ -281,3 +281,11 @@ dialog{padding:14px}
 .sources a:hover{text-decoration:underline}
 .lesson footer a{max-width:49%}
 .lesson .body code{font-size:.92em;background:var(--gray);padding:2px 4px}
+.body pre,.body .katex-display{overflow:auto;max-width:100%}
+.body pre{background:var(--gray);padding:16px;border-radius:6px;line-height:1.55}
+.lesson .body pre code{padding:0;background:transparent}
+.body blockquote{margin:16px 0;border-left:3px solid var(--line);padding-left:18px;color:var(--mut)}
+.dark .body pre code.hljs{background:white;color:#202124;padding:12px}
+.lesson .diagram img{height:auto;aspect-ratio:auto}
+.lesson figure:has(img){width:100%}
+.lesson .diagram img{width:auto;max-width:100%}
