@@ -289,3 +289,8 @@ dialog{padding:14px}
 .lesson .diagram img{height:auto;aspect-ratio:auto}
 .lesson figure:has(img){width:100%}
 .lesson .diagram img{width:auto;max-width:100%}
+.lesson .body ol{padding-left:24px}
+.lesson .body ol li{margin:12px 0}
+.lesson .body ol a{overflow-wrap:anywhere}
+.lesson .diagram img{display:block;margin:auto;object-fit:contain}
+.cards b{overflow-wrap:anywhere}

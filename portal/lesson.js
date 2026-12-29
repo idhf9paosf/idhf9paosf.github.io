@@ -8,6 +8,7 @@ function refineLesson(){
  $('.time').remove()
  $('.crumb').insertAdjacentHTML('beforeend',references?'　›　延伸阅读':'　›　基础课程')
  const links=all('aside a')
+ if(current.course!=='机器学习')$('aside b').textContent='章节目录'
  if(current.course==='机器学习'&&entries.length===7&&entries[6].ref){
   $('aside b').textContent='基础概念'
   links[3].insertAdjacentHTML('beforebegin','<hr><b>算法与应用</b>')
@@ -62,6 +63,20 @@ function refineLesson(){
   h.insertAdjacentHTML('beforeend','<a href="'+current.url+'/'+h.id+'" aria-label="本节链接" title="本节链接"><svg viewBox="0 0 24 24"><path d="M10 7H7a5 5 0 0 0 0 10h3m4 0h3a5 5 0 0 0 0-10h-3M8 12h8"/></svg></a>')
  })
  const last=headings.at(-1)
+ if(last?.textContent==='做完再看'&&headings.at(-2)?.textContent==='动手做一次'){
+  const lab=document.createElement('div')
+  lab.className='lab'
+  const prompt=headings.at(-2)
+  const solution=document.createElement('details')
+  solution.innerHTML='<summary>做完再看</summary>'
+  last.before(solution)
+  while(last.nextElementSibling&&last.nextElementSibling.tagName!=='HR')solution.append(last.nextElementSibling)
+  last.remove()
+  prompt.before(lab)
+  while(lab.nextElementSibling&&lab.lastElementChild!==solution)lab.append(lab.nextElementSibling)
+  if(lab.nextElementSibling?.tagName==='HR')lab.nextElementSibling.remove()
+  return
+ }
  const answer=$('.body details')
  if(answer&&last?.textContent.startsWith('纸上实验')){
   const lab=document.createElement('div')

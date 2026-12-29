@@ -73,7 +73,7 @@ function reader(i){
  all('.body img').forEach(img=>{img.tabIndex=0;img.onclick=()=>popup(img.outerHTML);img.onkeydown=e=>{if(e.key==='Enter')img.click()}})
  $('aside input').oninput=e=>all('aside a').forEach(a=>a.hidden=!a.textContent.includes(e.target.value.trim()))
  $('#menu').onclick=()=>{$('aside').classList.toggle('open');panel(-1)}
- $('#overview').onclick=()=>popup(courses.map(name=>'<h2>'+name+'</h2>'+rows(byCourse(name))).join(''))
+ $('#overview').onclick=()=>popup('<h2>'+current.course+'</h2>'+rows(entries)+'<h2>全部课程</h2>'+rows(courses.map(name=>({title:name,url:byCourse(name)[0].url,date:byCourse(name).filter(c=>!c.ref).length+' 章'}))))
  const save=$('#save')
  save.classList.toggle('marked',!!localStorage[current.url])
  save.onclick=()=>{if(save.classList.toggle('marked'))localStorage[current.url]='1';else localStorage.removeItem(current.url);toast(localStorage[current.url]?'已加入本机收藏':'已取消收藏')}
