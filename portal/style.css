@@ -29,7 +29,7 @@ h1,h2{line-height:1.35;letter-spacing:-.025em}
 .btn{padding:10px 32px;margin-right:18px;font-size:19px}
 .primary,.primary[href]:hover{background:#0965f5;color:white;border-color:#0965f5}
 h2{font-size:28px;margin:3% 0 16px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .cards a{padding:22px 7%;border:1px solid var(--line);border-radius:10px;color:var(--mut);cursor:default}
 .cards a[href]{cursor:pointer}
 .cards b{font-size:21px;color:var(--fg);margin-bottom:15px;gap:16px}
@@ -89,7 +89,7 @@ output:not(:empty){position:fixed;bottom:80px;left:50%;transform:translateX(-50%
 [hidden]{display:none!important}
 @media(max-width:1279px){
 section{position:fixed;right:68px;z-index:4;width:320px;box-shadow:0 4px 22px #0003}
-.cards{grid-template-columns:1fr 1fr}
+.cards{grid-template-columns:1fr 1fr}.cards a:first-child{grid-column:1/-1}
 }
 @media(max-width:960px){
 #menu{display:block}

@@ -16,7 +16,7 @@ const paths={
 }
 const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[k]+'"/></svg>'
 const nav={'':'首页',ml:'知识库',blog:'博客',projects:'项目',about:'关于我'}
-const categories=[['layers','机器学习','从真实案例出发，理解机器学习的基本概念、算法和应用。','#ml'],['chip','嵌入式开发','硬件接口、单片机和嵌入式系统。',''],['code','Web 开发','个人网站的响应式布局与构建维护。','#blog'],['tool','开发工具','开发环境配置与工程实践。','']]
+const categories=[['layers','机器学习','从真实案例出发，理解机器学习的基本概念、算法和应用。','#ml'],['chip','嵌入式开发','硬件接口、单片机和嵌入式系统。',''],['tool','开发工具','开发环境配置与工程实践。','']]
 const rows=(items)=>items.map(x=>'<a class="row" href="'+x.url+'">'+icon('doc')+'<span>'+x.title+'</span><small>'+x.date+'</small></a>').join('')
 const entries=chapters.map((c,i)=>({...c,url:'#ml/'+(i+1),date:'2026-12-28'}))
 let posts=[],current,mode,route
@@ -38,7 +38,7 @@ function render(){
  window.scrollTo(0,0)
  if(route==='ml')return reader(Number(num)-1)
  if(!route){main.innerHTML=home();return}
- let content=route==='blog'?'<h2>机器学习</h2>'+rows(entries)+'<h2>Web 开发</h2>'+rows(posts):route==='projects'?'<h2>个人知识库</h2><p>用 Markdown 整理学习笔记，通过 GitHub Pages 发布。</p><a href="'+repo+'">查看源代码 ↗</a>':'<p>你好，我是 idhf9paosf。在这里分享技术实践、学习笔记和开源项目。</p><a href="https://github.com/idhf9paosf">GitHub ↗</a><h2>本机收藏</h2>'+(rows(entries.filter(x=>localStorage[x.url]))||'暂无收藏')
+ let content=route==='blog'?'<h2>机器学习</h2>'+rows(entries)+(posts.length?'<h2>其他文章</h2>'+rows(posts):''):route==='projects'?'<h2>个人知识库</h2><p>用 Markdown 整理学习笔记，通过 GitHub Pages 发布。</p><a href="'+repo+'">查看源代码 ↗</a>':'<p>你好，我是 idhf9paosf。在这里分享技术实践、学习笔记和开源项目。</p><a href="https://github.com/idhf9paosf">GitHub ↗</a><h2>本机收藏</h2>'+(rows(entries.filter(x=>localStorage[x.url]))||'暂无收藏')
  main.innerHTML='<div class="wrap"><h1>'+nav[route]+'</h1>'+content+'</div>'
 }
 const tabs=['信息','大纲','评论']
@@ -99,6 +99,7 @@ document.onclick=e=>{if(e.target.closest('a')){dialog.close();$('aside')?.classL
 onhashchange=render
 render()
 fetch('postList.json').then(r=>r.json()).then(data=>{
- posts=Object.values(data).filter(x=>x.postUrl?.startsWith('post/')).map(x=>({title:x.postTitle.replaceAll('&','&amp;').replaceAll('<','&lt;'),url:encodeURI(decodeURI(x.postUrl)),date:x.createdDate}))
+ const {P1: archivedMaintenancePost,...published}=data
+ posts=Object.values(published).filter(x=>x.postUrl?.startsWith('post/')).map(x=>({title:x.postTitle.replaceAll('&','&amp;').replaceAll('<','&lt;'),url:encodeURI(decodeURI(x.postUrl)),date:x.createdDate}))
  if(route==='blog')render()
 })
